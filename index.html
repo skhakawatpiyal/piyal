@@ -4,47 +4,72 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Shakawat Hossain Piyal – Protocol Officer</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'serif'],
+            sans:  ['Jost', 'sans-serif'],
+          },
+          keyframes: {
+            init: {
+              '0%':   { width: '0px', height: '0px', opacity: '0' },
+              '100%': { width: '56px', height: '56px', opacity: '1' },
+            },
+            moveDown: {
+              '0%':   { top: '50%' },
+              '50%':  { top: '40%' },
+              '100%': { top: '100%' },
+            },
+            moveUp: {
+              '0%':   { background: '#B8972A', top: '100%' },
+              '50%':  { top: '40%' },
+              '100%': { top: '50%', background: '#c8c8c8' },
+            },
+            materia: {
+              '0%':   { background: '#c8c8c8', transform: 'translate(-50%, -50%)' },
+              '50%':  { borderRadius: '8px', transform: 'translate(-50%, -50%)' },
+              '100%': { width: '540px', height: '300px', background: '#ffffff', borderRadius: '8px', transform: 'translate(-50%, -50%)' },
+            },
+            moveIn: {
+              '0%':   { marginTop: '40px', opacity: '0' },
+              '100%': { marginTop: '0px', opacity: '1' },
+            },
+            scaleIn: {
+              '0%':   { transform: 'scale(0)' },
+              '100%': { transform: 'scale(1)' },
+            },
+          },
+          animation: {
+            'card-init':     'init 0.5s 0.2s cubic-bezier(0.55,0.055,0.675,0.19) forwards',
+            'card-moveDown': 'moveDown 1s 0.8s cubic-bezier(0.6,-0.28,0.735,0.045) forwards',
+            'card-moveUp':   'moveUp 1s 1.8s cubic-bezier(0.175,0.885,0.32,1.275) forwards',
+            'card-materia':  'materia 0.5s 2.7s cubic-bezier(0.86,0,0.07,1) forwards',
+            'card-moveIn':   'moveIn 0.8s 3.1s ease forwards',
+            'card-scaleIn':  'scaleIn 0.3s 3.5s ease forwards',
+          },
+        }
+      }
+    }
+  </script>
+
   <style>
-    :root {
-      --gold: #B8972A;
-      --gold-light: #d4af55;
-      --dark: #1a1a2e;
-      --card-bg: #ffffff;
-      --text-main: #1a1a2e;
-      --text-muted: #6b6b7b;
-      --accent: #0a3d62;
-    }
+    body { font-family: 'Jost', sans-serif; }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html, body {
-      height: 100%;
-      width: 100%;
-      overflow: hidden;
-    }
-
-    body {
-      background: #0d1b2a url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920&q=80") no-repeat center center fixed;
-      background-size: cover;
-      font-family: 'Jost', sans-serif;
-      position: fixed;
-    }
-
-    /* dark overlay on bg */
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 20, 40, 0.72);
-      z-index: 0;
-    }
-
-    /* puff animation overlay */
+    /* Puff background sweep animation */
     body::before {
       content: "";
       height: 0px;
@@ -57,382 +82,234 @@
       display: block;
       border-radius: 50%;
       transform: translate(-50%, -50%);
-      animation: puff 0.5s 1.8s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards,
-                 borderRadius 0.2s 2.3s linear forwards;
-    }
-
-    /* ── CARD ── */
-    .profile-card {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 3;
-      width: 56px;
-      height: 56px;
-      background: var(--gold);
-      border-radius: 50%;
-      overflow: hidden;
-      opacity: 0;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(184,151,42,0.3);
       animation:
-        init       0.5s  0.2s  cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards,
-        moveDown   1s    0.8s  cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards,
-        moveUp     1s    1.8s  cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards,
-        materia    0.5s  2.7s  cubic-bezier(0.86, 0, 0.07, 1) forwards;
+        puff 0.5s 1.8s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards,
+        borderRadiusAnim 0.2s 2.3s linear forwards;
     }
 
-    /* ── CARD INNER LAYOUT ── */
-    .card-inner {
-      display: flex;
-      width: 520px;
-      height: 300px;
-      opacity: 0;
-      animation: moveIn 0.8s 3.1s ease forwards;
-    }
-
-    /* LEFT PANEL */
-    .card-left {
-      width: 180px;
-      flex-shrink: 0;
-      background: linear-gradient(160deg, #0a3d62 0%, #1a1a2e 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 28px 20px;
-      position: relative;
-    }
-
-    .card-left::after {
+    /* Dark overlay */
+    body::after {
       content: "";
-      position: absolute;
-      top: 0; right: 0; bottom: 0;
-      width: 1px;
-      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
-    }
-
-    /* gold ornament line above avatar */
-    .card-left::before {
-      content: "";
-      position: absolute;
-      top: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 40px;
-      height: 2px;
-      background: var(--gold);
-    }
-
-    .avatar-wrap {
-      position: relative;
-      margin-bottom: 14px;
-    }
-
-    .avatar-wrap img {
-      width: 90px;
-      height: 90px;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-      border: 2px solid var(--gold);
-      box-shadow: 0 0 0 6px rgba(184,151,42,0.15);
-      transition: box-shadow 0.3s ease;
-    }
-
-    .avatar-wrap img:hover {
-      box-shadow: 0 0 0 10px rgba(184,151,42,0.25);
-    }
-
-    /* online badge */
-    .avatar-wrap .badge {
-      position: absolute;
-      bottom: 4px; right: 4px;
-      width: 18px; height: 18px;
-      background: #27ae60;
-      border: 3px solid #0a3d62;
-      border-radius: 50%;
-      animation: scaleIn 0.3s 3.5s ease forwards;
-      transform: scale(0);
-    }
-
-    .card-left h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 15px;
-      font-weight: 600;
-      color: #ffffff;
-      text-align: center;
-      letter-spacing: 0.04em;
-      line-height: 1.3;
-      margin-bottom: 4px;
-    }
-
-    .card-left h2 {
-      font-family: 'Jost', sans-serif;
-      font-size: 9px;
-      font-weight: 400;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      text-align: center;
-    }
-
-    /* divider */
-    .divider {
-      width: 30px;
-      height: 1px;
-      background: rgba(184,151,42,0.5);
-      margin: 10px auto;
-    }
-
-    /* social icons */
-    .social-links {
-      display: flex;
-      gap: 10px;
-      list-style: none;
-      margin-top: 4px;
-    }
-
-    .social-links li a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1px solid rgba(184,151,42,0.35);
-      color: var(--gold-light);
-      font-size: 11px;
-      text-decoration: none;
-      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
-    }
-
-    .social-links li a:hover {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: #fff;
-      transform: translateY(-2px);
-    }
-
-    /* RIGHT PANEL */
-    .card-right {
-      flex: 1;
-      background: #ffffff;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 28px 28px 20px 28px;
-      position: relative;
-    }
-
-    /* gold top accent bar */
-    .card-right::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(to right, var(--gold), var(--gold-light), transparent);
-    }
-
-    .org-label {
-      font-size: 8px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 500;
-      margin-bottom: 10px;
-    }
-
-    .card-right h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--text-main);
-      letter-spacing: 0.01em;
-      line-height: 1.2;
-      margin-bottom: 2px;
-    }
-
-    .card-right .role {
-      font-size: 10px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 16px;
-    }
-
-    .contact-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .contact-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      font-size: 11px;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    .contact-list li i {
-      color: var(--gold);
-      font-size: 11px;
-      margin-top: 2px;
-      flex-shrink: 0;
-      width: 14px;
-      text-align: center;
-    }
-
-    .contact-list li a {
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .contact-list li a:hover {
-      color: var(--gold);
-    }
-
-    /* bottom watermark */
-    .card-right .watermark {
-      position: absolute;
-      bottom: 10px;
-      right: 14px;
-      font-size: 7.5px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: #d0cece;
-      font-weight: 400;
-    }
-
-    @keyframes init {
-      0%   { width: 0; height: 0; opacity: 0; }
-      100% { width: 56px; height: 56px; opacity: 1; }
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 20, 40, 0.75);
+      z-index: 0;
     }
 
     @keyframes puff {
       0%   { top: 100%; height: 0; padding: 0; }
       100% { top: 50%;  height: 100%; padding: 0 100%; }
     }
-
-    @keyframes borderRadius {
+    @keyframes borderRadiusAnim {
       0%   { border-radius: 50%; }
       100% { border-radius: 0; }
     }
 
-    @keyframes moveDown {
-      0%   { top: 50%; }
-      50%  { top: 40%; }
-      100% { top: 100%; }
+    /* Left panel decorative lines */
+    .card-left::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 36px;
+      height: 2px;
+      background: #B8972A;
+    }
+    .card-left::after {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, #B8972A, transparent);
     }
 
-    @keyframes moveUp {
-      0%   { background: var(--gold); top: 100%; }
-      50%  { top: 40%; }
-      100% { top: 50%; background: #c8c8c8; }
+    /* Right panel gold top bar */
+    .card-right::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(to right, #B8972A, #d4af55, transparent);
     }
 
-    @keyframes materia {
-      0%   { background: #c8c8c8; transform: translate(-50%, -50%); }
-      50%  { border-radius: 8px; transform: translate(-50%, -50%); }
-      100% { width: 520px; height: 300px; background: #fff; border-radius: 8px; transform: translate(-50%, -50%); }
+    /* Hover effects */
+    .avatar-img       { transition: box-shadow 0.3s ease; }
+    .avatar-img:hover { box-shadow: 0 0 0 10px rgba(184,151,42,0.25) !important; }
+
+    .social-link { transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s; }
+    .social-link:hover {
+      background: #B8972A !important;
+      border-color: #B8972A !important;
+      color: #fff !important;
+      transform: translateY(-2px);
     }
 
-    @keyframes moveIn {
-      0%   { margin-top: 40px; opacity: 0; }
-      100% { margin-top: 0; opacity: 1; }
-    }
-
-    @keyframes scaleIn {
-      0%   { transform: scale(0); }
-      100% { transform: scale(1); }
-    }
-
-    /* ── RESPONSIVE (portrait/mobile) ── */
-    @media screen and (max-width: 560px) {
-      .card-inner {
-        flex-direction: column;
-        width: 300px;
-        height: auto;
-      }
-
-      .card-left {
-        width: 100%;
-        padding: 24px 20px 20px;
-      }
-
-      .card-left::after { display: none; }
-
-      .card-right {
-        padding: 20px 20px 24px;
-      }
-
-      @keyframes materia {
-        0%   { background: #c8c8c8; }
-        50%  { border-radius: 8px; }
-        100% { width: 300px; height: 520px; background: #fff; border-radius: 8px; }
-      }
-    }
+    .contact-link             { transition: color 0.2s; }
+    .contact-link:hover       { color: #B8972A !important; }
   </style>
 </head>
-<body>
 
-  <aside class="profile-card">
-    <div class="card-inner">
+<body class="fixed w-full h-full overflow-hidden bg-[#0d1b2a] bg-cover bg-center bg-no-repeat"
+      style="background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920&q=80');">
 
-      <!-- LEFT -->
-      <div class="card-left">
-        <div class="avatar-wrap">
-          <img src="https://i.pravatar.cc/150?img=68" alt="Shakawat Hossain Piyal">
-          <span class="badge"></span>
+  <!-- Profile Card -->
+  <aside
+    class="absolute z-[3] w-14 h-14 rounded-full overflow-hidden opacity-0 bg-[#B8972A]
+           shadow-[0_20px_60px_rgba(0,0,0,0.4),0_0_0_1px_rgba(184,151,42,0.3)]
+           animate-[card-init_0.5s_0.2s_cubic-bezier(0.55,0.055,0.675,0.19)_forwards]"
+    style="left:50%; top:50%; transform:translate(-50%,-50%);
+           animation:
+             init     0.5s  0.2s  cubic-bezier(0.55,0.055,0.675,0.19) forwards,
+             moveDown 1s    0.8s  cubic-bezier(0.6,-0.28,0.735,0.045) forwards,
+             moveUp   1s    1.8s  cubic-bezier(0.175,0.885,0.32,1.275) forwards,
+             materia  0.5s  2.7s  cubic-bezier(0.86,0,0.07,1) forwards;">
+
+    <!-- Inner layout -->
+    <div class="flex w-[540px] h-[300px] opacity-0"
+         style="animation: moveIn 0.8s 3.1s ease forwards;">
+
+      <!-- ── LEFT PANEL ── -->
+      <div class="card-left relative w-[185px] flex-shrink-0 flex flex-col items-center justify-center
+                  px-5 py-7 bg-gradient-to-br from-[#0a3d62] to-[#1a1a2e]">
+
+        <!-- Avatar -->
+        <div class="relative mb-3">
+          <img
+            src="https://i.pravatar.cc/150?img=68"
+            alt="Shakawat Hossain Piyal"
+            class="avatar-img w-[88px] h-[88px] rounded-full object-cover border-2 border-[#B8972A]"
+            style="box-shadow: 0 0 0 6px rgba(184,151,42,0.15);"
+          />
+          <!-- Online badge -->
+          <span class="absolute bottom-1 right-1 w-[14px] h-[14px] bg-green-500 rounded-full
+                       border-[3px] border-[#0a3d62] scale-0"
+                style="animation: scaleIn 0.3s 3.5s ease forwards;"></span>
         </div>
 
-        <h1>Shakawat Hossain<br>Piyal</h1>
-        <h2>Protocol Officer</h2>
+        <!-- Name -->
+        <h1 class="font-serif text-[14px] font-semibold text-white text-center leading-snug tracking-wide mb-1">
+          Shakawat Hossain<br>Piyal
+        </h1>
+        <!-- Role -->
+        <h2 class="font-sans text-[7.5px] font-light tracking-[0.2em] uppercase text-[#d4af55] text-center">
+          Protocol Officer
+        </h2>
 
-        <div class="divider"></div>
+        <!-- Divider -->
+        <div class="w-7 h-px bg-[rgba(184,151,42,0.4)] my-3"></div>
 
-        <ul class="social-links">
+        <!-- Social Icons -->
+        <ul class="flex gap-2 list-none mt-0.5">
           <li>
-            <a href="https://www.facebook.com/urdeadsta" target="_blank" title="Facebook">
+            <a href="https://www.facebook.com/urdeadsta" target="_blank"
+               class="social-link flex items-center justify-center w-7 h-7 rounded-full
+                      border border-[rgba(184,151,42,0.35)] text-[#d4af55] text-[10px] no-underline">
               <i class="fab fa-facebook-f"></i>
             </a>
           </li>
           <li>
-            <a href="https://www.instagram.com/deadsta420" target="_blank" title="Instagram">
+            <a href="https://www.instagram.com/deadsta420" target="_blank"
+               class="social-link flex items-center justify-center w-7 h-7 rounded-full
+                      border border-[rgba(184,151,42,0.35)] text-[#d4af55] text-[10px] no-underline">
               <i class="fab fa-instagram"></i>
             </a>
           </li>
           <li>
-            <a href="https://wa.me/+8801627848744" target="_blank" title="WhatsApp">
+            <a href="https://wa.me/+8801627848744" target="_blank"
+               class="social-link flex items-center justify-center w-7 h-7 rounded-full
+                      border border-[rgba(184,151,42,0.35)] text-[#d4af55] text-[10px] no-underline">
               <i class="fab fa-whatsapp"></i>
             </a>
           </li>
         </ul>
       </div>
+      <!-- /LEFT PANEL -->
 
-      <!-- RIGHT -->
-      <div class="card-right">
-        <p class="org-label">Civil Aviation Authority of Bangladesh</p>
-        <h3>Shakawat Hossain Piyal</h3>
-        <p class="role">Protocol Officer</p>
+      <!-- ── RIGHT PANEL ── -->
+      <div class="card-right relative flex-1 bg-white flex flex-col justify-center px-7 pt-7 pb-5">
 
-        <ul class="contact-list">
-          <li>
-            <i class="fas fa-map-marker-alt"></i>
+        <!-- Org -->
+        <p class="font-sans text-[7.5px] font-medium tracking-[0.22em] uppercase text-[#B8972A] mb-2.5">
+          Civil Aviation Authority of Bangladesh
+        </p>
+
+        <!-- Name -->
+        <h3 class="font-serif text-[22px] font-semibold text-[#1a1a2e] leading-tight tracking-tight mb-0.5">
+          Shakawat Hossain Piyal
+        </h3>
+
+        <!-- Role -->
+        <p class="font-sans text-[9px] tracking-[0.16em] uppercase text-[#B8972A] mb-4">
+          Protocol Officer
+        </p>
+
+        <!-- Contact List -->
+        <ul class="flex flex-col gap-[7px] list-none">
+          <li class="flex items-start gap-2.5 text-[11px] text-[#6b6b7b] leading-relaxed font-sans">
+            <i class="fas fa-map-marker-alt text-[#B8972A] text-[10px] mt-[3px] w-3.5 text-center flex-shrink-0"></i>
             <span>Hazrat Shahjalal International Airport,<br>Kurmitola, Dhaka</span>
           </li>
-          <li>
-            <i class="fas fa-envelope"></i>
-            <a href="/cdn-cgi/l/email-protection#d8a8b1a1b9b4f6bab1b5b9b6b0b7b4b1bcb9a1ab98bfb5b9b1b4f6bbb7b5"><span class="__cf_email__" data-cfemail="d3a3baaab2bffdb1babeb2bdbbbcbfbab7b2aaa093b4beb2babffdb0bcbe">[email&#160;protected]</span></a>
+          <li class="flex items-center gap-2.5 text-[11px] text-[#6b6b7b] font-sans">
+            <i class="fas fa-envelope text-[#B8972A] text-[10px] w-3.5 text-center flex-shrink-0"></i>
+            <a href="mailto:piyal.bimanholidays@gmail.com" class="contact-link text-[#6b6b7b] no-underline">
+              piyal.bimanholidays@gmail.com
+            </a>
           </li>
-          <li>
-            <i class="fas fa-phone"></i>
-            <a href="tel:+8801627848744">+880 162 784 8744</a>
+          <li class="flex items-center gap-2.5 text-[11px] text-[#6b6b7b] font-sans">
+            <i class="fas fa-phone text-[#B8972A] text-[10px] w-3.5 text-center flex-shrink-0"></i>
+            <a href="tel:+8801627848744" class="contact-link text-[#6b6b7b] no-underline">
+              +880 162 784 8744
+            </a>
           </li>
-          <li>
-            <i class="fab fa-whatsapp"></i>
-            <a href="https://wa.me/+8801627848744" target="_blank">W
+          <li class="flex items-center gap-2.5 text-[11px] text-[#6b6b7b] font-sans">
+            <i class="fab fa-whatsapp text-[#B8972A] text-[10px] w-3.5 text-center flex-shrink-0"></i>
+            <a href="https://wa.me/+8801627848744" target="_blank" class="contact-link text-[#6b6b7b] no-underline">
+              WhatsApp
+            </a>
+          </li>
+        </ul>
+
+        <!-- Watermark -->
+        <span class="absolute bottom-2.5 right-3.5 font-sans text-[7px] tracking-[0.15em] uppercase text-[#d0cece]">
+          Dhaka · Bangladesh
+        </span>
+      </div>
+      <!-- /RIGHT PANEL -->
+
+    </div>
+  </aside>
+
+  <!-- Inline keyframes needed for the card (Tailwind can't animate top/width/height mid-animation) -->
+  <style>
+    @keyframes init {
+      0%   { width: 0; height: 0; opacity: 0; }
+      100% { width: 56px; height: 56px; opacity: 1; }
+    }
+    @keyframes moveDown {
+      0%   { top: 50%; }
+      50%  { top: 40%; }
+      100% { top: 100%; }
+    }
+    @keyframes moveUp {
+      0%   { background: #B8972A; top: 100%; }
+      50%  { top: 40%; }
+      100% { top: 50%; background: #c8c8c8; }
+    }
+    @keyframes materia {
+      0%   { background: #c8c8c8; transform: translate(-50%, -50%); }
+      50%  { border-radius: 8px; transform: translate(-50%, -50%); }
+      100% { width: 540px; height: 300px; background: #fff; border-radius: 8px; transform: translate(-50%, -50%); }
+    }
+    @keyframes moveIn {
+      0%   { margin-top: 40px; opacity: 0; }
+      100% { margin-top: 0; opacity: 1; }
+    }
+    @keyframes scaleIn {
+      0%   { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+  </style>
+
+</body>
+</html>
